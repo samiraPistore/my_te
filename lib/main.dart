@@ -25,11 +25,11 @@ class MyApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: Color(0xFFEDEDED),
       ),
-      initialRoute: '/home',
+      initialRoute: '/splash',
       routes:{
         AppRoutes.splash: (context) => SplashScreen(),
         AppRoutes.home : (context) => HomeScreen(),
-        AppRoutes.game : (context) => Gamescreen(), 
+        AppRoutes.game : (context) => GameScreen(), 
         AppRoutes.ranking : (context) => Placeholder(),
       }
     );

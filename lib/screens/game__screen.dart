@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class Gamescreen extends StatefulWidget {
-  const Gamescreen({super.key});
+class GameScreen extends StatefulWidget {
+  const GameScreen({super.key});
 
   @override
-  State<Gamescreen> createState() => _GamescreenState();
+  State<GameScreen> createState() => _GameScreenState();
 }
 
-class _GamescreenState extends State<Gamescreen> {
+class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     return const Placeholder();
