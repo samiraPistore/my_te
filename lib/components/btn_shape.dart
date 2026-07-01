@@ -19,7 +19,7 @@ class BtnShape extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
       ),
-      child: Text(text, style: TextStyle(fontSize: 20),),
+      child: Text(text, style: TextStyle(fontSize: 20)),
     );
   }
 }

@@ -1,6 +1,8 @@
 import 'package:brain_tetris/components/btn_shape.dart';
+import 'package:brain_tetris/components/input_name.dart';
 import 'package:brain_tetris/models/user_model.dart';
-import 'package:brain_tetris/screens/game__screen.dart';
+import 'package:brain_tetris/routes/app_routes.dart';
+import 'package:brain_tetris/screens/game_screen.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -24,7 +26,13 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_formKey.currentState!.validate()) {
       Player.name = _name.text.trim();
 
-      Navigator.push(context, MaterialPageRoute(builder: (_) => GameScreen()));
+      // Navega diretamente para a tela criando a rota aqui,
+      // sem precisar declarar nada no main.dart!
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => GameScreen(playerName: Player.name),
+        ),
+      );
     }
   }
 
@@ -43,37 +51,16 @@ class _HomeScreenState extends State<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text(
-                'INFORME SEU NOME',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
-              Form(
-                key: _formKey,
-                child: Padding(
-                  padding: EdgeInsets.all(20.0),
-                  child: Container(
-                    color: Theme.of(context).colorScheme.surface,
-                    child: TextFormField(
-                      controller: _name,
-                      decoration: InputDecoration(
-                                    
-                        border: OutlineInputBorder(),
-                        
-                      ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Por favor, insira seu nome';
-                        }
-                        return null;
-                      },
-                    ),
-                  ),
-                ),
-              ),
+              InputName(controller: _name, formKey: _formKey),
               SizedBox(height: 20),
               BtnShape(text: 'Iniciar', onPressed: _startGame),
               SizedBox(height: 20),
-              BtnShape(text: 'Ranking', onPressed: () {}),
+              BtnShape(
+                text: 'Ranking',
+                onPressed: () {
+                  Navigator.pushNamed(context, '/ranking');
+                },
+              ),
             ],
           ),
         ),

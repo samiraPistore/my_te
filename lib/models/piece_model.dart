@@ -2,14 +2,14 @@ import 'package:flutter/material.dart' show Color;
 
 class Piece {
   int id;
-  int colum;
+  int col;
   int row;
   Color color;
   List<List<int>> shape = [];
 
   Piece({
     required this.id,
-    required this.colum,
+    required this.col,
     required this.row,
     required this.color,
     required this.shape,
@@ -20,7 +20,7 @@ class PieceShape{
   static Piece zShape(){
     return Piece(
       id: 1,
-      colum: 0,
+      col: 0,
       row: 0,
       color: Color.fromARGB(255, 47, 186, 47),
       shape: [
@@ -32,7 +32,7 @@ class PieceShape{
   static Piece tShape(){
     return Piece(
       id: 2,
-      colum: 0,
+      col: 0,
       row: 0,
       color: Color.fromARGB(255, 186, 47, 128),
      shape: [ 
@@ -44,7 +44,7 @@ class PieceShape{
   static Piece lShape(){
     return Piece(
       id: 3,
-      colum: 0,
+      col: 0,
       row: 0,
       color: Color.fromARGB(255, 47, 47, 186),
      shape: [ 
@@ -56,7 +56,7 @@ class PieceShape{
   static Piece lineShape(){
     return Piece(
       id: 4,
-      colum: 0,
+      col: 0,
       row: 0,
       color: Color.fromARGB(255, 186, 70, 47),
      shape: [ 
